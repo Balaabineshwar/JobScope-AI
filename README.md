@@ -58,3 +58,28 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in your values:
+- `GEMINI_API_KEY` — Google AI Studio API key for Gemini enrichment
+- `GEMINI_MODEL` — Defaults to `gemini-3.5-flash-lite` (note: `gemini-3.1-flash-lite` is scheduled for retirement on May 7, 2027)
+- `N8N_WEBHOOK_URL` — Your n8n Cloud Webhook URL (`webhook-test` for manual tests, `webhook` when published)
+- `GOOGLE_SHEETS_SPREADSHEET_ID` — ID of your target Google Sheet
+- `GOOGLE_SHEETS_TARGET_TAB` — Target tab name (`jobs_enriched`)
+
+### 3. Run the Pipeline
+```powershell
+# Verify all 10 configured job boards respond properly
+python .\src\api\verify_boards.py
+
+# Fetch raw job postings (Greenhouse & Lever)
+python .\src\api\fetch_jobs.py
+
+# Clean, normalize, deduplicate, and filter target analyst roles
+python .\src\processing\clean_jobs.py
+
+# Enrich filtered roles using Gemini API + local JSON cache
+python .\src\ai\enrich_jobs_gemini.py
+
+# Push enriched rows to n8n Cloud webhook -> Google Sheets
+python .\src\api\sync_to_n8n.py
+
