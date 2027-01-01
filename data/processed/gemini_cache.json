@@ -1,0 +1,109 @@
+{
+  "8364868": {
+    "seniority_level": "Mid",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Financial Forecasting",
+      "Data Analysis",
+      "Financial Modeling",
+      "Strategic Planning",
+      "Automation",
+      "AI",
+      "Cross-functional Collaboration"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Unclear",
+    "one_line_summary": "Finance and Strategy Data Analyst responsible for driving financial insights, forecasting, and operational rigor at Stripe."
+  },
+  "8247120": {
+    "seniority_level": "Mid",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Billing systems",
+      "Contract management",
+      "Financial operations",
+      "Data analysis",
+      "Process improvement",
+      "Workflow optimization"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Onsite",
+    "one_line_summary": "Monetization Operations Analyst responsible for managing billing systems, contract onboarding, and financial process scalability at Stripe."
+  },
+  "8045789003": {
+    "seniority_level": "Unclear",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Sales Operations",
+      "CRM",
+      "Data Analysis",
+      "Business Process Optimization"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Onsite",
+    "one_line_summary": "Sales Operations Analyst role at Zenoti, a cloud-based software provider for the beauty and wellness industry."
+  },
+  "3872db15-6c0d-4711-ad76-85bf935ded1f": {
+    "seniority_level": "Unclear",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Business Finance",
+      "Strategy",
+      "Investor Relations",
+      "Financial Analysis"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Onsite",
+    "one_line_summary": "Business Analyst role focused on finance, strategy, and investor relations at CRED in Bengaluru."
+  },
+  "f860267a-efbe-4b99-917c-68131e65b562": {
+    "seniority_level": "Mid",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Funnel Analytics",
+      "User Behavior Analysis",
+      "Competitive Benchmarking",
+      "Business Case Development",
+      "Financial Modeling",
+      "ROI Projections",
+      "Data Analysis"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Onsite",
+    "one_line_summary": "Business Analyst for Paytm Money's F&O business focusing on funnel analytics, user behavior, and product growth."
+  },
+  "c6d3b167-4763-4710-921c-3c6c197742f8": {
+    "seniority_level": "Mid",
+    "fresher_friendly": false,
+    "required_skills": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Tableau",
+      "Python",
+      "Financial Analysis",
+      "FP&A",
+      "Data Visualization"
+    ],
+    "min_years_experience": 2,
+    "work_mode": "Onsite",
+    "one_line_summary": "Data Analyst role in Finance focusing on reporting, reconciliation, and process automation for Paytm."
+  },
+  "f6cf73fc-27e3-4a51-a25d-df54bbe47fab": {
+    "seniority_level": "Leadership",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Product Analytics",
+      "Data Analysis",
+      "Funnel Analysis",
+      "Cohort Analysis",
+      "Experimentation Infrastructure",
+      "Metric Definition",
+      "UPI Domain Knowledge",
+      "Financial Infrastructure"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Onsite",
+    "one_line_summary": "Lead the analytics strategy and team for Paytm's UPI product, driving data-informed decisions for large-scale payment transactions."
+  }
+}

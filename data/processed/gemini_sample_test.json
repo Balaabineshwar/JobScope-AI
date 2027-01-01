@@ -1,0 +1,23 @@
+{
+  "job_id": "8364868",
+  "company": "Stripe",
+  "title": "Finance and Strategy Data Analyst",
+  "location": "Bengaluru",
+  "model_used": "gemini-3.1-flash-lite",
+  "extracted": {
+    "seniority_level": "Mid",
+    "fresher_friendly": false,
+    "required_skills": [
+      "Financial Forecasting",
+      "Data Analysis",
+      "Financial Modeling",
+      "Strategic Planning",
+      "Automation",
+      "AI",
+      "Cross-functional Collaboration"
+    ],
+    "min_years_experience": null,
+    "work_mode": "Unclear",
+    "one_line_summary": "Finance and Strategy Data Analyst responsible for driving financial insights, forecasting, and operational rigor at Stripe."
+  }
+}
