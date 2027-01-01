@@ -1,8 +1,10 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.pyc
 .env
 data/raw/*.json
+data/raw/fetch_errors.jsonl
 data/processed/*.csv
 data/processed/*.xlsx
+data/processed/gemini_cache.json
 *.credentials.json

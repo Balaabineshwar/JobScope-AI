@@ -1,20 +1,59 @@
 # JobScope AI — Job Market Intelligence & Application Tracker
 
-Automated pipeline that fetches Data, Business, BI, SQL, Reporting, and MIS Analyst job listings (fresher to 2 years experience, India/remote), enriches each role using Google's Gemini API, and syncs the structured results to Google Sheets via n8n Cloud.
+An automated job ingestion, AI enrichment, and application tracking pipeline built for entry-level and junior **Data Analyst, Business Analyst, BI Analyst, SQL, Reporting, and MIS Analyst** roles in India.
+
+## Problem Statement
+Manually checking multiple company career boards every day is slow and repetitive. **JobScope AI** automates collecting, cleaning, deduplicating, and enriching job postings with structured metadata so you can focus on applying to best-fit roles and tracking progress in one place.
+
+## Architecture
+Public Job APIs (Greenhouse & Lever — 10 sources)
+↓
+Python API Collection (`src/api/fetch_jobs.py`)
+↓
+Pandas Cleaning, Deduplication & Filtering (`src/processing/clean_jobs.py`)
+↓
+Gemini API Enrichment + Local Caching (`src/ai/enrich_jobs_gemini.py`)
+↓
+n8n Cloud Webhook (`n8n/jobscope_sync_workflow.json`)
+↓
+Google Sheets Tracker (`jobs_enriched` & `applications` tabs)
 
 ## Tech Stack
-- **Python & Pandas** — ingestion, normalization, and batch syncing
-- **REST APIs** — public job boards (11 configured sources in `boards.json`)
-- **Gemini API (`gemini-3.1-flash-lite`)** — free-tier role enrichment with local caching (`gemini_cache.json`)
-- **n8n Cloud** — webhook-triggered workflow (`JobScope AI — Sync`)
-- **Google Sheets** — `jobs_enriched` (synced roles) and `applications` (manual tracking with status dropdown)
+- **Language:** Python 3.x
+- **Data Processing:** Pandas, NumPy, Requests, python-dotenv
+- **AI Enrichment:** Google Gemini API (`gemini-3.1-flash-lite`, Free Tier)
+- **Automation:** n8n Cloud (Webhook -> Split Out -> Google Sheets)
+- **Storage & Tracking:** Google Sheets (`JobScope AI — Tracker`)
+
+## Configured Job Sources (10 Total)
+Defined in `config/boards.json`:
+- **Greenhouse (7):** Stripe, Figma, Razorpay, InMobi, Zenoti, HackerRank, Sigmoid
+- **Lever (3):** Paytm, Meesho, CRED
 
 ## Project Structure
-- `src/clean_jobs.py` — normalizes and filters raw job listings
-- `src/api/sync_to_n8n.py` — sends enriched rows from `jobs_enriched.csv` to the n8n webhook
-- `n8n/jobscope_sync_workflow.json` — exported n8n workflow (Webhook -> Split Out -> Google Sheets Append/Update on `job_id`)
-- `.env.example` — template for required environment variables (no secrets committed)
+- `config/boards.json` — Greenhouse & Lever board identifiers
+- `data/raw/` — Raw JSON snapshots (gitignored)
+- `data/processed/` — Cleaned & enriched CSVs + cache (gitignored)
+- `n8n/jobscope_sync_workflow.json` — Exported n8n Cloud workflow
+- `src/api/fetch_jobs.py` — Fetches jobs with `?content=true` & retry logic
+- `src/api/sync_to_n8n.py` — Sends enriched rows to n8n webhook with retries
+- `src/api/test_n8n_webhook.py` — Webhook connectivity test
+- `src/api/verify_boards.py` — Verifies configured board identifiers
+- `src/processing/clean_jobs.py` — Normalizes, deduplicates & filters target roles
+- `src/processing/inspect_filtered.py` — Inspects filtered analyst roles
+- `src/ai/enrich_jobs_gemini.py` — Extracts structured fields + collision-safe cache
+- `src/ai/test_gemini_one.py` — Single-job Gemini API test
+- `.env.example` — Required environment variables template
+- `.gitignore` — Ignored runtime artifacts and secrets
+- `README.md` — Project documentation
+- `requirements.txt` — Python dependencies
 
-## Security & Billing Notes
-- All API keys, webhook URLs, and spreadsheet IDs are stored in `.env` (excluded via `.gitignore`).
-- Built strictly on free-tier quotas with no paid billing enabled.
+## Setup Instructions
+
+### 1. Clone & Install Dependencies
+```powershell
+git clone [https://github.com/Balaabineshwar/JobScope-AI.git](https://github.com/Balaabineshwar/JobScope-AI.git)
+cd JobScope-AI
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt

@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from pathlib import Path
 import time
@@ -42,6 +42,15 @@ def load_cache() -> dict:
         except json.JSONDecodeError:
             pass
     return cache
+
+
+def cache_key_for_row(row: pd.Series) -> str:
+    source = str(row.get("source", "")).strip().lower()
+    company = str(row.get("company", "")).strip().lower()
+    jid = str(row.get("job_id", "")).strip()
+    if source and company and jid:
+        return f"{source}:{company}:{jid}"
+    return jid
 
 
 def call_gemini(api_key: str, model: str, row: pd.Series) -> dict:
@@ -106,22 +115,36 @@ def main() -> None:
 
     if not api_key or api_key == "paste_your_copied_key_here":
         raise RuntimeError("Missing GEMINI_API_KEY in .env")
+    if not INPUT_CSV.exists():
+        raise FileNotFoundError(f"Missing input CSV: {INPUT_CSV}")
 
     df = pd.read_csv(INPUT_CSV)
-    cache = load_cache()
+    if df.empty:
+        print(f"[WARN] No rows found in {INPUT_CSV}")
+        return
 
+    cache = load_cache()
     enriched_rows = []
-    for idx, row in df.iterrows():
-        jid = str(row.get("job_id", "")).strip()
-        if jid in cache:
-            ext = cache[jid]
-            print(f"[CACHE] {row.get('company')} — {row.get('title')}")
-        else:
-            print(f"[API]   {row.get('company')} — {row.get('title')}")
-            ext = call_gemini(api_key, model, row)
-            cache[jid] = ext
+    total = len(df)
+
+    for idx, (_, row) in enumerate(df.iterrows()):
+        key = cache_key_for_row(row)
+        legacy_jid = str(row.get("job_id", "")).strip()
+
+        if key in cache:
+            ext = cache[key]
+            print(f"[CACHE] {row.get('company')} - {row.get('title')}")
+        elif legacy_jid and legacy_jid in cache:
+            ext = cache[legacy_jid]
+            cache[key] = ext
             CACHE_JSON.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
-            if idx < len(df) - 1:
+            print(f"[CACHE] {row.get('company')} - {row.get('title')}")
+        else:
+            print(f"[API]   {row.get('company')} - {row.get('title')}")
+            ext = call_gemini(api_key, model, row)
+            cache[key] = ext
+            CACHE_JSON.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+            if idx < total - 1:
                 time.sleep(13)
 
         skills = ext.get("required_skills") or []
