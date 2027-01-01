@@ -69,7 +69,7 @@ def latest_raw_files() -> list[Path]:
         source = parts[0]
         identifier = "_".join(parts[1:-1])
         latest_by_key[(source, identifier)] = path
-    return list(latest_by_key.values())
+    return [latest_by_key[k] for k in sorted(latest_by_key)]
 
 
 def parse_file(path: Path) -> list[dict]:
@@ -92,7 +92,7 @@ def parse_file(path: Path) -> list[dict]:
                     "location": loc.strip(),
                     "department": ", ".join(depts),
                     "updated_at": job.get("updated_at") or "",
-                    "job_url": job.get("absolute_url") or "",
+                    "job_url": (job.get("absolute_url") or "").strip(),
                     "description_text": strip_html(job.get("content") or ""),
                 }
             )
@@ -112,7 +112,7 @@ def parse_file(path: Path) -> list[dict]:
                     "location": (cats.get("location") or "").strip(),
                     "department": (cats.get("team") or cats.get("department") or "").strip(),
                     "updated_at": updated_iso,
-                    "job_url": job.get("hostedUrl") or "",
+                    "job_url": (job.get("hostedUrl") or "").strip(),
                     "description_text": strip_html(job.get("description") or ""),
                 }
             )
@@ -122,6 +122,20 @@ def parse_file(path: Path) -> list[dict]:
 def contains_any(text: str, keywords: list[str]) -> bool:
     lowered = (text or "").lower()
     return any(kw in lowered for kw in keywords)
+
+
+def deduplicate_jobs(df: pd.DataFrame) -> pd.DataFrame:
+    # 1. Primary identity: (source, job_id)
+    deduped = df.drop_duplicates(subset=["source", "job_id"], keep="first").copy()
+
+    # 2. Secondary identity: job_url only when non-empty
+    url_series = deduped["job_url"].fillna("").astype(str).str.strip()
+    has_url = url_series != ""
+
+    with_url = deduped[has_url].drop_duplicates(subset=["job_url"], keep="first")
+    without_url = deduped[~has_url]
+
+    return pd.concat([with_url, without_url], ignore_index=True)
 
 
 def main() -> None:
@@ -139,11 +153,11 @@ def main() -> None:
     df["company"] = df["company"].str.strip().str.title()
     df["location"] = df["location"].replace("", np.nan).fillna("Unknown")
     df["department"] = df["department"].replace("", np.nan).fillna("Unknown")
+    df["job_url"] = df["job_url"].fillna("").astype(str).str.strip()
     df["updated_at_parsed"] = pd.to_datetime(df["updated_at"], errors="coerce", utc=True)
 
     before_dedup = len(df)
-    df = df.drop_duplicates(subset=["source", "job_id"]).copy()
-    df = df.drop_duplicates(subset=["job_url"]).copy()
+    df = deduplicate_jobs(df)
     after_dedup = len(df)
 
     df["is_india_or_remote"] = df.apply(
