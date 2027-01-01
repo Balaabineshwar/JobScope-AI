@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "JobScope AI - Sync",
   "nodes": [
     {
@@ -10,11 +10,12 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.3,
       "position": [
-        0,
-        0
+        16,
+        -48
       ],
-      "id": "4cddca18-80ea-4cac-94c5-e2b59d118dc3",
-      "name": "Webhook"
+      "id": "054beb8a-d401-4618-a59b-6358b7038038",
+      "name": "Webhook1",
+      "webhookId": "5c2856e8-4270-4e5c-b8ad-b5a292792f2d"
     },
     {
       "parameters": {
@@ -24,24 +25,28 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1.1,
       "position": [
-        224,
-        0
+        240,
+        -48
       ],
-      "id": "c3357590-304c-46f0-b06d-62d8b37e6bf9",
-      "name": "Split Out"
+      "id": "b96e86b5-6b4b-4241-abee-3368020dc54c",
+      "name": "Split Out1"
     },
     {
       "parameters": {
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "={{ $('Webhook').item.json.body.spreadsheet_id || '1wKS6dHudhq1ShvQ2bfNwzcF6GOumzIYnWI3yyfbidXo' }}",
-          "mode": "id"
+          "value": "1wKS6dHudhq1ShvQ2bfNwzcF6GOumzIYnWI3yyfbidXo",
+          "mode": "list",
+          "cachedResultName": "JobScope AI — Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wKS6dHudhq1ShvQ2bfNwzcF6GOumzIYnWI3yyfbidXo/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": "={{ $('Webhook').item.json.body.target_tab || 'jobs_enriched' }}",
-          "mode": "name"
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "jobs_enriched",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wKS6dHudhq1ShvQ2bfNwzcF6GOumzIYnWI3yyfbidXo/edit#gid=0"
         },
         "columns": {
           "mappingMode": "autoMapInputData",
@@ -67,8 +72,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "title",
@@ -77,8 +81,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "location",
@@ -87,8 +90,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "job_url",
@@ -97,8 +99,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "ai_model",
@@ -107,8 +108,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "seniority_level",
@@ -117,8 +117,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "fresher_friendly",
@@ -127,8 +126,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "min_years_experience",
@@ -137,8 +135,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "work_mode",
@@ -147,8 +144,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "required_skills",
@@ -157,8 +153,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "one_line_summary",
@@ -167,8 +162,70 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description_text",
+              "displayName": "description_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at_parsed",
+              "displayName": "updated_at_parsed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_india_or_remote",
+              "displayName": "is_india_or_remote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_target_role",
+              "displayName": "is_target_role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -179,31 +236,37 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        448,
-        0
+        464,
+        -48
       ],
-      "id": "0446c8b3-4582-4f5e-925c-12c62890763b",
-      "name": "Append or update row in sheet"
+      "id": "b9b9bc32-499f-498c-8c13-988078018af4",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SgtN3ni8hLn7JufS",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
-    "Webhook": {
+    "Webhook1": {
       "main": [
         [
           {
-            "node": "Split Out",
+            "node": "Split Out1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Split Out": {
+    "Split Out1": {
       "main": [
         [
           {
-            "node": "Append or update row in sheet",
+            "node": "Append or update row in sheet1",
             "type": "main",
             "index": 0
           }
@@ -216,5 +279,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
+  "versionId": "f278de3c-a4ee-46e1-81d9-dc19dd74799f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3d4a746c9ff9fac57c74fa78ba95129e951248c2f9846075db3a501556b484a"
+  },
+  "nodeGroups": [],
+  "id": "uDdIfHNwzZQIX4nS",
   "tags": []
 }
