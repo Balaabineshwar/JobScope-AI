@@ -52,7 +52,7 @@ Defined in `config/boards.json`:
 
 ### 1. Clone & Install Dependencies
 ```powershell
-git clone [https://github.com/Balaabineshwar/JobScope-AI.git](https://github.com/Balaabineshwar/JobScope-AI.git)
+git clone https://github.com/Balaabineshwar/JobScope-AI.git
 cd JobScope-AI
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
